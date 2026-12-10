@@ -10,7 +10,7 @@ Script to blink and turn on/off the lid LED on Lenovo Thinkpads.
 By default this only work with root permissions, you can optionally add a udev rule to allow execution without sudo.
 
 ### Creating udev rule
-1. create the rule`sudo tee /etc/udev/rules.d/99-thinkpad-led.rules >/dev/null <<'EOF' ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="tpacpi::lid_logo_dot", RUN+="/usr/bin/chmod 0666 /sys%p/brightness" EOF`
+1. create the file `/etc/udev/rules.d/99-thinkpad-led.rules` with this content `ACTION=="add", SUBSYSTEM=="leds", KERNEL=="tpacpi::lid_logo_dot", RUN+="/usr/bin/chmod 0666 /sys%p/brightness"`
 2. apply with `sudo udevadm control --reload-rules` then `sudo udevadm trigger --subsystem-match=leds --action=add`
 3. verify if `ls -l /sys/class/leds/tpacpi::lid_logo_dot/brightness` shows `-rw-rw-rw-`
 4. make the script executable `chmod +x tpPWM.py`
